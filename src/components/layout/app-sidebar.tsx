@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {
   BarChart2,
   Bell,
@@ -18,14 +19,14 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from '@/components/ui/sidebar';
-import { ReactComponent as Icon } from '@/app/icon.svg';
+import Icon from '@/app/icon.svg';
 
 export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <Icon className="size-8 text-primary" aria-hidden="true" />
+          <Image src={Icon} alt="FlowPilot" className="size-8 text-primary" aria-hidden="true" />
           <span className="text-lg font-semibold font-headline text-primary">
             FlowPilot
           </span>
