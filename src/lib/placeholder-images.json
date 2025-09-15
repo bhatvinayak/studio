@@ -1,3 +1,35 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "User Alice avatar",
+      "imageUrl": "https://picsum.photos/seed/1/32/32",
+      "imageHint": "user avatar"
+    },
+    {
+      "id": "user-2",
+      "description": "User Bob avatar",
+      "imageUrl": "https://picsum.photos/seed/2/32/32",
+      "imageHint": "user avatar"
+    },
+    {
+      "id": "user-3",
+      "description": "User Charlie avatar",
+      "imageUrl": "https://picsum.photos/seed/3/32/32",
+      "imageHint": "user avatar"
+    },
+    {
+      "id": "user-4",
+      "description": "User Diana avatar",
+      "imageUrl": "https://picsum.photos/seed/4/32/32",
+      "imageHint": "user avatar"
+    },
+    {
+      "id": "user-5",
+      "description": "User Eve avatar",
+      "imageUrl": "https://picsum.photos/seed/5/32/32",
+      "imageHint": "user avatar"
+    }
+  ]
 }
