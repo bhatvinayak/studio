@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, ListTodo, Loader2, CheckCircle2 } from 'lucide-react';
 import { Board } from '@/components/board/board';
 import { Button } from '@/components/ui/button';
@@ -9,13 +13,20 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { getColumnsWithIssues } from '@/lib/data';
+import type { Column } from '@/lib/types';
 
 export function Dashboard() {
-  const columns = getColumnsWithIssues();
+  const [columns, setColumns] = useState<Column[]>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setColumns(getColumnsWithIssues());
+    setIsClient(true);
+  }, []);
+
   const todoCount = columns.find(c => c.id === 'todo')?.issues.length || 0;
   const inProgressCount = columns.find(c => c.id === 'in-progress')?.issues.length || 0;
   const doneCount = columns.find(c => c.id === 'done')?.issues.length || 0;
-  const totalCount = todoCount + inProgressCount + doneCount;
 
   return (
     <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
@@ -57,8 +68,8 @@ export function Dashboard() {
           </CardContent>
         </Card>
       </div>
-
-      <Board columns={columns} />
+      
+      {isClient && <Board columns={columns} />}
     </main>
   );
 }
